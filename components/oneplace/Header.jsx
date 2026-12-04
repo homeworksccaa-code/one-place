@@ -1,9 +1,19 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { EASE, NAV_ITEMS } from "./data";
+import { authClient } from "@/lib/auth-client";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const { data: session, isPending } = authClient.useSession();
+  const accountItems = session?.user ? [
+    { label: 'Minha área', href: '/minha-area' },
+    ...(session.user.role === 'admin' ? [{ label: 'Painel', href: '/painel' }] : []),
+  ] : isPending ? [] : [{ label: 'Entrar', href: '/entrar' }];
+  const navigation = [...NAV_ITEMS.map(item => ({ ...item, href: `/${item.href}` })), ...accountItems];
+  async function signOut() { await authClient.signOut(); window.location.href = '/'; }
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -30,7 +40,7 @@ export default function Header() {
             className="hidden md:flex items-center gap-8"
             aria-label="Principal"
           >
-            {NAV_ITEMS.map((item) => (
+            {navigation.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
@@ -40,6 +50,7 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
+            {session?.user && <button onClick={signOut} className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/65 hover:text-white">Sair</button>}
           </nav>
 
           <button
@@ -76,7 +87,7 @@ export default function Header() {
             className="flex flex-col px-6 pt-10"
             aria-label="Mobile"
           >
-            {NAV_ITEMS.map((item, i) => (
+            {navigation.map((item, i) => (
               <a
                 key={item.label}
                 href={item.href}
@@ -88,6 +99,7 @@ export default function Header() {
                 <span className="text-white/30 text-base">→</span>
               </a>
             ))}
+            {session?.user && <button onClick={signOut} className="text-left py-6 border-b border-white/10 text-white font-display text-2xl">Sair</button>}
           </nav>
 
         </div>

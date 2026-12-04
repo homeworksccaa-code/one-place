@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Header from "@/components/oneplace/Header";
 import LearnEnglish from "@/components/oneplace/LearnEnglish";

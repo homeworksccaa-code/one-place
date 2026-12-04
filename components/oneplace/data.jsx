@@ -51,8 +51,9 @@ export const LEARN_MODULES = [
     icon: SpellCheck,
     title: "GRAMÁTICA",
     desc: "Entenda a gramática de forma simples.",
-    cta: "Em breve",
-    status: "coming_soon",
+    cta: "Explorar",
+    href: "/gramatica",
+    status: "active",
   },
   {
     id: "listening",
@@ -100,7 +101,8 @@ export const TOOLS = [
   {
     icon: SpellCheck,
     title: "GRAMÁTICA",
-    status: "coming_soon",
+    href: "/gramatica",
+    status: "active",
   },
   {
     icon: Mic,
