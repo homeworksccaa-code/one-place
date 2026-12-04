@@ -4,7 +4,7 @@ import { EASE, YOUTUBE_URL } from "./data";
 import Reveal from "./Reveal";
 
 export default function Videos() {
-  const active = Boolean(YOUTUBE_URL);
+  const active = true;
 
   return (
     <section
@@ -36,14 +36,12 @@ export default function Videos() {
             <div className="lg:flex lg:justify-end">
               {active ? (
                 <a
-                  href={YOUTUBE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/videos"
                   className="group inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.2em] text-white border-b border-white/30 hover:border-white pb-2 transition-colors duration-500"
                   style={{ transitionTimingFunction: EASE }}
                 >
                   <Youtube size={18} strokeWidth={1.5} />
-                  Assistir no YouTube
+                  Explorar vídeos
                   <ArrowRight
                     size={15}
                     strokeWidth={2}
@@ -66,7 +64,7 @@ export default function Videos() {
 
           {[1, 2, 3].map((item, i) => (
             <Reveal key={item} delay={i * 80}>
-              <div className="aspect-video bg-[#070707] flex flex-col items-center justify-center p-6">
+              <a href="/videos" aria-label="Explorar vídeos" className="aspect-video bg-[#070707] flex flex-col items-center justify-center p-6 hover:bg-[#0a0a0a]">
                 <Youtube
                   size={28}
                   strokeWidth={1.25}
@@ -74,9 +72,9 @@ export default function Videos() {
                 />
 
                 <span className="mt-5 text-[10px] uppercase tracking-[0.22em] text-white/30">
-                  Em breve
+                  Explorar vídeos
                 </span>
-              </div>
+              </a>
             </Reveal>
           ))}
 
